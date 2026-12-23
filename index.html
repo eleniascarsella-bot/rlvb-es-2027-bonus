@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu bono gratis · Vision Board 2027 en Español</title>
-<meta name="description" content="Descarga el bono gratis de Vision Board 2027 en Español de Callie Brennan: hojas para escribir, recortes extra y kit para tu noche con amigas.">
+<meta name="description" content="Descarga el bono gratis de Vision Board 2027 en Español de Callie Brennan: hojas para escribir, recortes extra, kit para tu noche con amigas y fondos de pantalla para tu teléfono.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,13 +146,14 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="script">Tu bono gratis</p>
+      <p class="script">Tus 2 bonos gratis</p>
       <h1>Sigue soñando en grande todo el año</h1>
-      <p class="lead">Gracias por elegir Vision Board 2027 en Español. Este regalo continúa donde termina el libro: hojas para escribir tus metas, más recortes cuando los necesites y todo para una noche de sueños con tus amigas.</p>
+      <p class="lead">Gracias por elegir Vision Board 2027 en Español. Este regalo continúa donde termina el libro: hojas para escribir tus metas, más recortes cuando los necesites, todo para una noche de sueños con tus amigas y fondos de pantalla para tu teléfono.</p>
       <ul class="chips">
         <li><b>4</b> hojas para escribir</li>
         <li><b>+100</b> recortes extra: 33 destinos y 24 fotos</li>
         <li><b>Kit</b> noche con amigas</li>
+        <li><b>12</b> fondos de pantalla</li>
       </ul>
 
       <div class="card" id="get">
@@ -172,8 +173,9 @@
         <div class="done" id="done">
           <p class="script" style="font-size:38px">¡Gracias!</p>
           <h2>Tu bono va en camino</h2>
-          <p id="doneText">Te enviamos el enlace por correo (revisa Promociones o Spam si no lo ves). También puedes descargarlo ahora mismo:</p>
-          <a class="dl" id="l1" href="#" target="_blank" rel="noopener">Descargar mi bono (PDF)</a>
+          <p id="doneText">Te enviamos los enlaces por correo (revisa Promociones o Spam si no los ves). También puedes descargarlos ahora mismo:</p>
+          <a class="dl" id="l1" href="#" target="_blank" rel="noopener">Bono 1: hojas, recortes y kit (PDF)</a>
+          <a class="dl g" id="l2" href="#" target="_blank" rel="noopener">Bono 2: fondos de pantalla (ZIP)</a>
         </div>
 
         <p class="fine">Nada de spam. Tu correo solo se usa para enviarte el bono y alguna nota de Callie.</p>
@@ -198,7 +200,7 @@
 
     <div class="bonus">
       <div class="text">
-        <span class="tag">Parte 1</span>
+        <span class="tag">Bono 1 · Parte 1</span>
         <h3>Recortes extra</h3>
         <p>Más imágenes para tu tablero, para que nunca te falten fotos y puedas empezar uno nuevo cuando la vida cambie.</p>
         <ul>
@@ -218,7 +220,7 @@
 
     <div class="bonus flip">
       <div class="text">
-        <span class="tag g">Parte 2</span>
+        <span class="tag g">Bono 1 · Parte 2</span>
         <h3>Hojas para escribir</h3>
         <p>Las hojas que acompañan cada paso del libro, listas para llenar a mano.</p>
         <ul>
@@ -237,7 +239,7 @@
 
     <div class="bonus">
       <div class="text">
-        <span class="tag d">Parte 3</span>
+        <span class="tag d">Bono 1 · Parte 3</span>
         <h3>Kit noche con amigas</h3>
         <p>Todo para una noche cálida y divertida de sueños con las amigas que más te apoyan.</p>
         <ul>
@@ -250,6 +252,23 @@
         <img src="kit_2.jpg" alt="Preguntas rompehielos y tarjetas" loading="lazy">
         <img src="kit_1.jpg" alt="Invitaciones" loading="lazy">
         <img src="kit_3.jpg" alt="Palabras y frases" loading="lazy">
+      </div>
+    </div>
+    <div class="bonus flip">
+      <div class="text">
+        <span class="tag g">Bono 2</span>
+        <h3>Fondos de pantalla</h3>
+        <p>Tu vision board también en el teléfono: cada vez que lo desbloqueas, un recordatorio bonito de lo que quieres para 2027.</p>
+        <ul>
+          <li>12 fondos con frases en español</li>
+          <li>Paisajes, flores y atardeceres, listos para usar</li>
+          <li>Tamaño para iPhone y Android</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <img src="fondo_2.jpg" alt="Fondo de pantalla Paso a pasito" loading="lazy">
+        <img src="fondo_1.jpg" alt="Fondo de pantalla Apuesta por ti" loading="lazy">
+        <img src="fondo_3.jpg" alt="Fondo de pantalla Colecciona atardeceres" loading="lazy">
       </div>
     </div>
   </div>
@@ -312,6 +331,7 @@
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "error");
       document.getElementById("l1").href = data.links.bono;
+      if (data.links.fondos) document.getElementById("l2").href = data.links.fondos;
       if (data.sent !== "yes") document.getElementById("doneText").textContent = "Descárgalo ahora mismo con el botón de abajo y guárdalo para tenerlo siempre:";
       document.getElementById("ask").style.display = "none";
       document.getElementById("done").classList.add("show");
